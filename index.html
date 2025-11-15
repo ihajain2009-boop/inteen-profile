@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Profile - InTeen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: #0a0f2d;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff 0%, #0077ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #1e293b;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(135deg, #0077ff, #00d4ff);
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid #1e293b;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0077ff;
+            box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #64748b;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Profile Photo Upload */
+        .profile-photo-upload {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .photo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            color: #64748b;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .upload-btn {
+            padding: 12px 24px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid #1e293b;
+            color: #94a3b8;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .upload-btn:hover {
+            border-color: #0077ff;
+            color: #0077ff;
+        }
+
+        /* Skills Input */
+        .skills-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .skills-input input {
+            flex: 1;
+        }
+
+        .add-skill-btn {
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #0077ff, #00d4ff);
+            border: none;
+            border-radius: 8px;
+            color: #0a0f2d;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .add-skill-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(0, 119, 255, 0.1);
+            color: #0077ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 119, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .remove-skill {
+            background: none;
+            border: none;
+            color: #0077ff;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Education Background */
+        .education-item {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .education-header h4 {
+            color: #00d4ff;
+            font-size: 1.1rem;
+        }
+
+        .remove-education {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .add-education-btn {
+            padding: 12px 24px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid #1e293b;
+            color: #94a3b8;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .add-education-btn:hover {
+            border-color: #0077ff;
+            color: #0077ff;
+        }
+
+        /* Projects Section */
+        .project-item {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .project-header h4 {
+            color: #00d4ff;
+            font-size: 1.1rem;
+        }
+
+        .remove-project {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .add-project-btn {
+            padding: 12px 24px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid #1e293b;
+            color: #94a3b8;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .add-project-btn:hover {
+            border-color: #0077ff;
+            color: #0077ff;
+        }
+
+        /* Social Links */
+        .social-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .social-input {
+            position: relative;
+        }
+
+        .social-input i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        .social-input input {
+            padding-left: 45px;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #0077ff 0%, #00d4ff 100%);
+            color: #0a0f2d;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 119, 255, 0.3);
+        }
+
+        /* Sample Profile Display */
+        .sample-profile {
+            display: none;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #1e293b;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0077ff, #00d4ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .profile-info p {
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .connect-btn {
+            background: linear-gradient(135deg, #0077ff, #00d4ff);
+            color: #0a0f2d;
+        }
+
+        .chat-btn {
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid #1e293b;
+            color: #ffffff;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);
+        }
+
+        .badges-section {
+            margin-bottom: 30px;
+        }
+
+        .badges-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .badge {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+            text-align: center;
+        }
+
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .badge-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+
+        .badge-desc {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .achievements-section {
+            margin-bottom: 30px;
+        }
+
+        .achievements-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+
+        .achievements-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .achievement {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .achievement-icon {
+            font-size: 1.5rem;
+            color: #00d4ff;
+        }
+
+        .achievement-text {
+            flex: 1;
+        }
+
+        .achievement-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+
+        .achievement-desc {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .lors-section {
+            margin-bottom: 30px;
+        }
+
+        .lors-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+
+        .lors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .lor-card {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+        }
+
+        .lor-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .lor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0077ff, #00d4ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .lor-info h4 {
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .lor-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .lor-content {
+            color: #94a3b8;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* Recommended Internships */
+        .internships-section {
+            margin-bottom: 30px;
+        }
+
+        .internships-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+
+        .internships-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .internship-card {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+            transition: all 0.3s ease;
+        }
+
+        .internship-card:hover {
+            border-color: #0077ff;
+            transform: translateY(-5px);
+        }
+
+        .internship-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .internship-info h4 {
+            color: #ffffff;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .internship-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .internship-type {
+            background: rgba(0, 119, 255, 0.1);
+            color: #0077ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .internship-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .internship-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .skill-pill {
+            background: rgba(30, 41, 59, 0.8);
+            color: #94a3b8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid #1e293b;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #0077ff, #00d4ff);
+            border: none;
+            border-radius: 8px;
+            color: #0a0f2d;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 10px;
+            border: 1px solid #00d4ff;
+            margin-top: 20px;
+        }
+
+        .success-message h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .success-message p {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .profile-photo-upload {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .skills-input {
+                flex-direction: column;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-actions {
+                justify-content: center;
+            }
+
+            .internships-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Create Your Profile</h1>
+            <p>Build your professional profile to showcase your skills and connect with amazing internship opportunities</p>
+        </div>
+
+        <div class="form-container">
+            <form id="studentProfileForm">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h2 class="section-title">Personal Information</h2>
+                    
+                    <div class="profile-photo-upload">
+                        <div class="photo-preview" id="photoPreview">
+                            <div class="photo-placeholder">
+                                <div>📷</div>
+                                <div>Add Photo</div>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="button" class="upload-btn" id="uploadPhotoBtn">Upload Photo</button>
+                            <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="City, Country">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="grade">Current Grade/Year</label>
+                            <select id="grade">
+                                <option value="">Select your grade/year</option>
+                                <option value="9th">9th Grade</option>
+                                <option value="10th">10th Grade</option>
+                                <option value="11th">11th Grade</option>
+                                <option value="12th">12th Grade</option>
+                                <option value="1st-year">1st Year College</option>
+                                <option value="2nd-year">2nd Year College</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Me -->
+                <div class="form-section">
+                    <h2 class="section-title">About Me</h2>
+                    <div class="form-group">
+                        <label for="bio">Personal Bio</label>
+                        <textarea id="bio" placeholder="Tell us about yourself, your interests, passions, and career aspirations..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section">
+                    <h2 class="section-title">Skills & Expertise</h2>
+                    <div class="skills-input">
+                        <input type="text" id="skillInput" placeholder="Add a skill (e.g., Python, Graphic Design, Marketing)">
+                        <button type="button" class="add-skill-btn" id="addSkillBtn">Add</button>
+                    </div>
+                    <div class="skills-list" id="skillsList">
+                        <!-- Skills will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section">
+                    <h2 class="section-title">Education Background</h2>
+                    <div id="educationContainer">
+                        <div class="education-item">
+                            <div class="education-header">
+                                <h4>Education #1</h4>
+                                <button type="button" class="remove-education">×</button>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Institution Name</label>
+                                    <input type="text" placeholder="School/College Name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Degree/Program</label>
+                                    <input type="text" placeholder="e.g., High School, IB Diploma">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea placeholder="Mention your achievements, courses, or specializations..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-education-btn" id="addEducationBtn">+ Add Another Education</button>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section">
+                    <h2 class="section-title">Projects & Experience</h2>
+                    <div id="projectsContainer">
+                        <div class="project-item">
+                            <div class="project-header">
+                                <h4>Project #1</h4>
+                                <button type="button" class="remove-project">×</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Project Title</label>
+                                <input type="text" placeholder="Project name">
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea placeholder="Describe the project, your role, technologies used, and outcomes..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Project Link (Optional)</label>
+                                <input type="url" placeholder="https://">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-project-btn" id="addProjectBtn">+ Add Another Project</button>
+                </div>
+
+                <!-- Social Links -->
+                <div class="form-section">
+                    <h2 class="section-title">Social Profiles</h2>
+                    <div class="social-inputs">
+                        <div class="form-group social-input">
+                            <i>🔗</i>
+                            <input type="url" id="portfolio" placeholder="Portfolio Website">
+                        </div>
+                        <div class="form-group social-input">
+                            <i>📘</i>
+                            <input type="url" id="linkedin" placeholder="LinkedIn Profile">
+                        </div>
+                        <div class="form-group social-input">
+                            <i>🐱</i>
+                            <input type="url" id="github" placeholder="GitHub Profile">
+                        </div>
+                        <div class="form-group social-input">
+                            <i>📷</i>
+                            <input type="text" id="instagram" placeholder="Instagram Handle">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Preferences -->
+                <div class="form-section">
+                    <h2 class="section-title">Career Preferences</h2>
+                    <div class="form-group">
+                        <label for="careerInterests">Career Interests</label>
+                        <textarea id="careerInterests" placeholder="What fields or industries are you interested in? What kind of internships are you looking for?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredRoles">Preferred Internship Roles</label>
+                        <input type="text" id="preferredRoles" placeholder="e.g., Web Developer, Marketing Intern, Research Assistant">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Create Profile</button>
+                
+                <div class="success-message" id="successMessage">
+                    <h3>Profile Created Successfully!</h3>
+                    <p>Your student profile has been created. You can now start applying for internships and connecting with companies.</p>
+                </div>
+                
+                <p class="form-note">Your profile will be visible to companies looking for talented interns like you!</p>
+            </form>
+
+            <!-- Sample Profile Display -->
+            <div class="sample-profile" id="sampleProfile">
+                <div class="profile-header">
+                    <div class="profile-avatar">👨‍🎓</div>
+                    <div class="profile-info">
+                        <h2>Arjun Sharma</h2>
+                        <p>11th Grade Student | Aspiring AI Developer</p>
+                        <p>📍 Delhi, India</p>
+                        <p>📧 arjun.sharma@student.edu</p>
+                        <p>📱 +91 98765 43210</p>
+                        <div class="profile-actions">
+                            <button class="action-btn connect-btn">
+                                <span>🤝</span>
+                                Connect
+                            </button>
+                            <button class="action-btn chat-btn">
+                                <span>💬</span>
+                                Chat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="badges-section">
+                    <h3 class="badges-title">InTeen Badges</h3>
+                    <div class="badges-grid">
+                        <div class="badge">
+                            <div class="badge-icon">🚀</div>
+                            <div class="badge-name">Rising Star</div>
+                            <div class="badge-desc">Top 10% of student profiles</div>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon">💻</div>
+                            <div class="badge-name">Tech Prodigy</div>
+                            <div class="badge-desc">Exceptional coding skills</div>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon">🌟</div>
+                            <div class="badge-name">Leadership</div>
+                            <div class="badge-desc">Demonstrated team leadership</div>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-icon">🎯</div>
+                            <div class="badge-name">Career Ready</div>
+                            <div class="badge-desc">Profile completion 100%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h3 class="achievements-title">Achievements</h3>
+                    <div class="achievements-list">
+                        <div class="achievement">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-text">
+                                <div class="achievement-title">National Science Olympiad Gold Medalist</div>
+                                <div class="achievement-desc">Secured All India Rank 3 in Computer Science category</div>
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">📚</div>
+                            <div class="achievement-text">
+                                <div class="achievement-title">CBSE Topper</div>
+                                <div class="achievement-desc">96% in 10th Grade with perfect score in Mathematics</div>
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">💼</div>
+                            <div class="achievement-text">
+                                <div class="achievement-title">Young Innovator Award</div>
+                                <div class="achievement-desc">Developed AI-based crop disease detection app for farmers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="internships-section">
+                    <h3 class="internships-title">Recommended Internships</h3>
+                    <div class="internships-grid">
+                        <div class="internship-card">
+                            <div class="internship-header">
+                                <div class="internship-info">
+                                    <h4>AI Research Intern</h4>
+                                    <p>TechGen Solutions</p>
+                                </div>
+                                <div class="internship-type">Remote</div>
+                            </div>
+                            <div class="internship-details">
+                                <div class="detail-item">⏱️ 3 months</div>
+                                <div class="detail-item">💰 ₹15,000/month</div>
+                                <div class="detail-item">🎓 11th-12th Grade</div>
+                            </div>
+                            <div class="internship-skills">
+                                <div class="skill-pill">Python</div>
+                                <div class="skill-pill">Machine Learning</div>
+                                <div class="skill-pill">Data Analysis</div>
+                            </div>
+                            <button class="apply-btn">Apply Now</button>
+                        </div>
+
+                        <div class="internship-card">
+                            <div class="internship-header">
+                                <div class="internship-info">
+                                    <h4>Web Development Intern</h4>
+                                    <p>StartUp India</p>
+                                </div>
+                                <div class="internship-type">Hybrid</div>
+                            </div>
+                            <div class="internship-details">
+                                <div class="detail-item">⏱️ 2 months</div>
+                                <div class="detail-item">💰 ₹12,000/month</div>
+                                <div class="detail-item">🎓 10th-12th Grade</div>
+                            </div>
+                            <div class="internship-skills">
+                                <div class="skill-pill">HTML/CSS</div>
+                                <div class="skill-pill">JavaScript</div>
+                                <div class="skill-pill">React</div>
+                            </div>
+                            <button class="apply-btn">Apply Now</button>
+                        </div>
+
+                        <div class="internship-card">
+                            <div class="internship-header">
+                                <div class="internship-info">
+                                    <h4>Content Writing Intern</h4>
+                                    <p>EduTech Media</p>
+                                </div>
+                                <div class="internship-type">Remote</div>
+                            </div>
+                            <div class="internship-details">
+                                <div class="detail-item">⏱️ 4 months</div>
+                                <div class="detail-item">💰 ₹10,000/month</div>
+                                <div class="detail-item">🎓 9th-12th Grade</div>
+                            </div>
+                            <div class="internship-skills">
+                                <div class="skill-pill">Content Writing</div>
+                                <div class="skill-pill">SEO</div>
+                                <div class="skill-pill">Research</div>
+                            </div>
+                            <button class="apply-btn">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lors-section">
+                    <h3 class="lors-title">Letters of Recommendation</h3>
+                    <div class="lors-grid">
+                        <div class="lor-card">
+                            <div class="lor-header">
+                                <div class="lor-avatar">👩‍🏫</div>
+                                <div class="lor-info">
+                                    <h4>Dr. Priya Mehta</h4>
+                                    <p>Computer Science Teacher</p>
+                                </div>
+                            </div>
+                            <div class="lor-content">
+                                "Arjun demonstrates exceptional problem-solving skills and creativity in programming. His AI project for farmers showed remarkable technical ability and social consciousness."
+                            </div>
+                        </div>
+                        <div class="lor-card">
+                            <div class="lor-header">
+                                <div class="lor-avatar">👨‍💼</div>
+                                <div class="lor-info">
+                                    <h4>Mr. Rajesh Kumar</h4>
+                                    <p>STEM Program Coordinator</p>
+                                </div>
+                            </div>
+                            <div class="lor-content">
+                                "One of the most promising young developers I've encountered. Arjun's dedication to learning and innovative approach to technology sets him apart from his peers."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const studentProfileForm = document.getElementById('studentProfileForm');
+        const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+        const photoUpload = document.getElementById('photoUpload');
+        const photoPreview = document.getElementById('photoPreview');
+        const addSkillBtn = document.getElementById('addSkillBtn');
+        const skillInput = document.getElementById('skillInput');
+        const skillsList = document.getElementById('skillsList');
+        const addEducationBtn = document.getElementById('addEducationBtn');
+        const educationContainer = document.getElementById('educationContainer');
+        const addProjectBtn = document.getElementById('addProjectBtn');
+        const projectsContainer = document.getElementById('projectsContainer');
+        const successMessage = document.getElementById('successMessage');
+        const sampleProfile = document.getElementById('sampleProfile');
+
+        // Photo Upload
+        uploadPhotoBtn.addEventListener('click', () => {
+            photoUpload.click();
+        });
+
+        photoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    photoPreview.innerHTML = `<img src="${e.target.result}" alt="Profile Photo">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Skills Management
+        addSkillBtn.addEventListener('click', () => {
+            const skill = skillInput.value.trim();
+            if (skill) {
+                const skillTag = document.createElement('div');
+                skillTag.className = 'skill-tag';
+                skillTag.innerHTML = `
+                    ${skill}
+                    <button type="button" class="remove-skill">×</button>
+                `;
+                skillsList.appendChild(skillTag);
+                skillInput.value = '';
+
+                // Add remove functionality
+                skillTag.querySelector('.remove-skill').addEventListener('click', () => {
+                    skillTag.remove();
+                });
+            }
+        });
+
+        skillInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkillBtn.click();
+            }
+        });
+
+        // Education Management
+        let educationCount = 1;
+        addEducationBtn.addEventListener('click', () => {
+            educationCount++;
+            const educationItem = document.createElement('div');
+            educationItem.className = 'education-item';
+            educationItem.innerHTML = `
+                <div class="education-header">
+                    <h4>Education #${educationCount}</h4>
+                    <button type="button" class="remove-education">×</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Institution Name</label>
+                        <input type="text" placeholder="School/College Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Degree/Program</label>
+                        <input type="text" placeholder="e.g., High School, IB Diploma">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Mention your achievements, courses, or specializations..."></textarea>
+                </div>
+            `;
+            educationContainer.appendChild(educationItem);
+
+            // Add remove functionality
+            educationItem.querySelector('.remove-education').addEventListener('click', () => {
+                educationItem.remove();
+                educationCount--;
+            });
+        });
+
+        // Projects Management
+        let projectCount = 1;
+        addProjectBtn.addEventListener('click', () => {
+            projectCount++;
+            const projectItem = document.createElement('div');
+            projectItem.className = 'project-item';
+            projectItem.innerHTML = `
+                <div class="project-header">
+                    <h4>Project #${projectCount}</h4>
+                    <button type="button" class="remove-project">×</button>
+                </div>
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" placeholder="Project name">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Describe the project, your role, technologies used, and outcomes..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Project Link (Optional)</label>
+                    <input type="url" placeholder="https://">
+                </div>
+            `;
+            projectsContainer.appendChild(projectItem);
+
+            // Add remove functionality
+            projectItem.querySelector('.remove-project').addEventListener('click', () => {
+                projectItem.remove();
+                projectCount--;
+            });
+        });
+
+        // Form Submission
+        studentProfileForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show sample profile instead of success message
+            sampleProfile.style.display = 'block';
+            sampleProfile.scrollIntoView({ behavior: 'smooth' });
+
+            // Hide the form
+            studentProfileForm.style.display = 'none';
+        });
+
+        // Connect and Chat functionality
+        document.querySelector('.connect-btn').addEventListener('click', function() {
+            alert('Connection request sent to Arjun! He will be notified of your interest.');
+        });
+
+        document.querySelector('.chat-btn').addEventListener('click', function() {
+            alert('Chat window opened! You can now message Arjun directly.');
+        });
+
+        // Apply button functionality
+        document.querySelectorAll('.apply-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const internshipTitle = this.closest('.internship-card').querySelector('h4').textContent;
+                alert(`Application started for: ${internshipTitle}\nYou will be redirected to the application form.`);
+            });
+        });
+
+        // Initialize remove functionality for existing items
+        document.querySelectorAll('.remove-education').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.education-item').remove();
+            });
+        });
+
+        document.querySelectorAll('.remove-project').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.project-item').remove();
+            });
+        });
+    </script>
+</body>
+</html>
